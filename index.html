@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jenita Catherine — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --card: #161d2e;
+    --accent: #38e8c0;
+    --accent2: #7c6af7;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --border: rgba(56,232,192,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise grain overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── Ambient blobs ── */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 500px; height: 500px; background: var(--accent); top: -150px; right: -100px; animation: drift 14s ease-in-out infinite alternate; }
+  .blob-2 { width: 400px; height: 400px; background: var(--accent2); bottom: 10%; left: -120px; animation: drift 18s ease-in-out infinite alternate-reverse; }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, 40px) scale(1.08); }
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 6%;
+    background: rgba(11,15,26,0.7);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── Main container ── */
+  main { position: relative; z-index: 1; }
+
+  /* ── Section base ── */
+  section {
+    padding: 7rem 8%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Hero ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 6rem;
+    max-width: 100%;
+    padding-left: 8%;
+    padding-right: 8%;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(56,232,192,0.08);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    line-height: 1.08;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+  h1 span { color: var(--accent); }
+  h1 em {
+    font-style: normal;
+    color: var(--accent2);
+  }
+
+  .hero-sub {
+    margin-top: 1.6rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 1.8rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0f1a;
+    font-weight: 600;
+  }
+  .btn-primary:hover { background: #2fd4ae; transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: transparent;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-scroll {
+    margin-top: 5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.7s 1.1s forwards;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--muted);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Section headings ── */
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+    font-weight: 500;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+  h2 span { color: var(--accent); }
+
+  /* ── About ── */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 2.5rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .fact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .fact-card:hover { border-color: rgba(56,232,192,0.3); }
+  .fact-card .fact-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .fact-card .fact-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  /* ── Skills ── */
+  #skills { background: none; }
+  .skills-intro {
+    color: var(--muted);
+    max-width: 600px;
+    margin-top: 0.5rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card:hover { transform: translateY(-4px); border-color: rgba(56,232,192,0.2); }
+  .skill-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .skill-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+  .tag {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    background: rgba(56,232,192,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(56,232,192,0.15);
+  }
+  .tag.purple {
+    background: rgba(124,106,247,0.08);
+    color: #a89ffe;
+    border-color: rgba(124,106,247,0.2);
+  }
+
+  /* ── Projects ── */
+  #projects { background: none; }
+  .projects-stack {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.2rem 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .project-card:hover::after { opacity: 1; }
+  .project-card:hover { border-color: rgba(56,232,192,0.2); transform: translateX(4px); }
+  .project-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .project-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .project-card .proj-desc {
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .project-card .proj-learn {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-style: italic;
+  }
+  .proj-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    background: rgba(56,232,192,0.08);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+    height: fit-content;
+  }
+  .proj-badge.android {
+    background: rgba(124,106,247,0.08);
+    color: #a89ffe;
+    border-color: rgba(124,106,247,0.2);
+  }
+
+  /* ── Experience ── */
+  #experience { background: none; }
+  .timeline {
+    margin-top: 2.5rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.45rem;
+    top: 0.35rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(56,232,192,0.15);
+  }
+  .timeline-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .timeline-company {
+    font-size: 0.8rem;
+    color: var(--accent);
+    background: rgba(56,232,192,0.08);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+  }
+  .timeline-period {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .timeline-item ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .timeline-item ul li {
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.7;
+  }
+  .timeline-item ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+    top: 0.1rem;
+  }
+
+  /* ── Achievements ── */
+  #achievements { background: none; }
+  .ach-grid {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+  .ach-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    transition: all 0.2s;
+  }
+  .ach-card:hover { border-color: rgba(56,232,192,0.25); transform: translateY(-3px); }
+  .ach-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .ach-text { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+  .ach-text strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 0.2rem; }
+
+  /* ── Certifications ── */
+  #certs { background: none; }
+  .cert-list {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.8rem;
+  }
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    font-size: 0.88rem;
+    transition: border-color 0.2s;
+  }
+  .cert-item:hover { border-color: rgba(56,232,192,0.25); }
+  .cert-item::before {
+    content: '✦';
+    color: var(--accent);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+  .cert-name { color: var(--text); font-weight: 400; }
+  .cert-by { color: var(--muted); font-size: 0.78rem; }
+
+  /* ── Contact ── */
+  #contact {
+    text-align: center;
+    padding-bottom: 6rem;
+  }
+  #contact .contact-sub {
+    color: var(--muted);
+    max-width: 480px;
+    margin: 1rem auto 2.5rem;
+    line-height: 1.8;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.88rem;
+    background: var(--card);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    position: relative;
+    z-index: 1;
+  }
+  footer span { color: var(--accent); }
+
+  /* ── Reveal animation ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 5%; }
+    .nav-links { display: none; }
+    section { padding: 5rem 5%; }
+    #hero { padding-left: 5%; padding-right: 5%; }
+    #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .proj-badge { width: fit-content; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ambient blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">JC.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-tag">Available for Android Dev roles</div>
+  <h1>Hey, I'm <span>Jenita</span>.<br/>I build things &<br/><em>design experiences.</em></h1>
+  <p class="hero-sub">
+    Final-year AI & Data Science student who somehow ended up really loving Android development, data analytics, and UI/UX — all at once. Based in Trichy, figuring it all out one project at a time.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">See my work</a>
+    <a href="#contact" class="btn btn-secondary">Get in touch</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="section-label reveal">About me</div>
+  <h2 class="reveal">A curious student,<br/><span>always building.</span></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I started my B.Tech in AI & Data Science at CARE College of Engineering, Trichy in 2022, and honestly? I had no idea what I was getting into. I just knew I wanted to work on things that felt <strong>real</strong> — not just textbook problems.
+      </p>
+      <p>
+        Over time, I found myself drawn to three different areas — Android development, data analytics, and UI/UX design. At first they felt separate, but slowly I realized they actually go really well together. Good apps need clean data thinking and thoughtful design. So here I am, trying to do all three.
+      </p>
+      <p>
+        Right now I'm especially excited about <strong>Android development</strong> — I love how it combines logic with user experience. There's something satisfying about building something people can actually tap on and use. My internship experience with Kotlin and Android Studio gave me a real taste of it, and I want to go deeper.
+      </p>
+      <p>
+        Outside of tech, I like organizing events (I helped run a 2-day workshop for 80+ students!), and I'm that person who notices if a UI looks slightly off. It's a blessing and a curse.
+      </p>
+    </div>
+    <div class="about-facts reveal">
+      <div class="fact-card">
+        <div class="fact-label">Currently</div>
+        <div class="fact-value">Final Year, B.Tech AI & Data Science</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">College</div>
+        <div class="fact-value">CARE College of Engineering, Trichy</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">CGPA</div>
+        <div class="fact-value">8.04 / 10</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Looking for</div>
+        <div class="fact-value">Android Developer Role</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-label">Location</div>
+        <div class="fact-value">Trichy, Tamil Nadu, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-label reveal">What I work with</div>
+  <h2 class="reveal">Skills &amp; <span>Tools</span></h2>
+  <p class="skills-intro reveal">
+    I didn't learn these from tutorials alone — most of it came from actually building stuff and getting stuck. Here's what I've picked up along the way.
+  </p>
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">📱</div>
+      <h3>Android Development</h3>
+      <p>Learned Kotlin hands-on during my internship. Built a real Hostel Registration App from scratch — login, registration, the works. I'm familiar with Android Studio, UI screen design, and OOP concepts that Android is built on.</p>
+      <div class="skill-tags">
+        <span class="tag">Kotlin</span>
+        <span class="tag">Java</span>
+        <span class="tag">Android SDK</span>
+        <span class="tag">Android Studio</span>
+        <span class="tag">OOP</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🎨</div>
+      <h3>UI/UX Design</h3>
+      <p>Figma is basically my second home. I've designed everything from healthcare apps to food delivery flows. I think a lot about how people actually use things, not just how they look.</p>
+      <div class="skill-tags">
+        <span class="tag purple">Figma</span>
+        <span class="tag purple">Wireframing</span>
+        <span class="tag purple">Prototyping</span>
+        <span class="tag purple">User Flows</span>
+        <span class="tag purple">Canva</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <h3>Data Analytics</h3>
+      <p>Python, SQL, Power BI, Tableau — I've used all of these on real datasets. From cleaning messy data to building dashboards, I genuinely enjoy the process of turning numbers into something understandable.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">Pandas</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">☁️</div>
+      <h3>Cloud & Tools</h3>
+      <p>Dabbled with AWS during a job simulation — S3, Glue, Athena. Also worked with Elasticsearch for fast data search during my data analytics internship. Getting comfortable with the cloud side of things.</p>
+      <div class="skill-tags">
+        <span class="tag">AWS S3</span>
+        <span class="tag">Elasticsearch</span>
+        <span class="tag">Excel</span>
+        <span class="tag">Google Sheets</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">💻</div>
+      <h3>Programming</h3>
+      <p>My main languages are Python and SQL for data work, Kotlin for Android. I know C basics too, which helps when thinking about performance and logic. Not a CS purist — I just use whatever gets the job done.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Kotlin</span>
+        <span class="tag">SQL</span>
+        <span class="tag">C</span>
+        <span class="tag">HTML/CSS</span>
+      </div>
+    </div>
+
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤝</div>
+      <h3>Soft Skills</h3>
+      <p>I've organized events for 80+ people, presented at national competitions, and worked across different teams. I communicate well, adapt quickly, and I'm not afraid to ask questions when I don't know something.</p>
+      <div class="skill-tags">
+        <span class="tag purple">Communication</span>
+        <span class="tag purple">Team Player</span>
+        <span class="tag purple">Problem Solving</span>
+        <span class="tag purple">Leadership</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-label reveal">Things I've built</div>
+  <h2 class="reveal">My <span>Projects</span></h2>
+  <div class="projects-stack">
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-num">01 · Android Dev</div>
+        <h3>Hostel Registration App</h3>
+        <p class="proj-desc">
+          Built during my internship at EQuadriga, this was my first real Android project — and it taught me more than any tutorial could. The app lets students register and log in with a clean interface. I handled everything from designing the UI screens to wiring up the full functionality in Android Studio using Kotlin.
+        </p>
+        <p class="proj-learn">
+          → What I learned: How Android Activities work, how to handle user input properly, and honestly — how much patience you need for debugging on different screen sizes.
+        </p>
+        <div class="skill-tags" style="margin-top:1rem;">
+          <span class="tag">Kotlin</span>
+          <span class="tag">Android Studio</span>
+          <span class="tag">UI Design</span>
+          <span class="tag">OOP</span>
+        </div>
+      </div>
+      <div class="proj-badge android">Android</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-num">02 · Healthcare Tech</div>
+        <h3>CURO – Smart Healthcare Monitoring System</h3>
+        <p class="proj-desc">
+          This one started as a data project but grew into something bigger. I analyzed heart-rate datasets to spot abnormal patterns and built a Python prototype to simulate real-time monitoring. On the design side, I created the complete app UI/UX in Figma — user flows, wireframes, high-fidelity screens. I also designed location-based emergency alerts for hospitals and family members.
+        </p>
+        <p class="proj-learn">
+          → What I learned: How to think about a product end-to-end — from the data pipeline to the actual screen a user sees. Also that healthcare UX is a completely different challenge.
+        </p>
+        <div class="skill-tags" style="margin-top:1rem;">
+          <span class="tag">Python</span>
+          <span class="tag purple">Figma</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag purple">UI/UX</span>
+          <span class="tag">User Flows</span>
+        </div>
+      </div>
+      <div class="proj-badge">Full Stack</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-num">03 · UI/UX Design</div>
+        <h3>Food Delivery App – UI Case Study</h3>
+        <p class="proj-desc">
+          A complete UI/UX case study for a food ordering experience. I started with low-fidelity wireframes on paper, moved into Figma for the full high-fidelity design. The goal was to reduce how many steps a user needs to place an order — turns out most food apps have way too many taps between "I'm hungry" and "order placed."
+        </p>
+        <p class="proj-learn">
+          → What I learned: Simplifying a flow sounds easy but it's really not. Every screen I removed forced me to think harder about what actually matters to the user.
+        </p>
+        <div class="skill-tags" style="margin-top:1rem;">
+          <span class="tag purple">Figma</span>
+          <span class="tag purple">Wireframing</span>
+          <span class="tag purple">User Research</span>
+          <span class="tag purple">Prototyping</span>
+        </div>
+      </div>
+      <div class="proj-badge android">UI/UX</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div>
+        <div class="project-num">04 · E-Commerce Design</div>
+        <h3>Shop Luxe – Gift Shopping App</h3>
+        <p class="proj-desc">
+          Designed a modern e-commerce UI for a gift shopping app. The brief was to make it feel premium but approachable — which is a harder balance than it sounds. Built wireframes first, then moved to polished high-fidelity screens in Figma. Focused a lot on visual hierarchy and making the shopping flow feel natural.
+        </p>
+        <p class="proj-learn">
+          → What I learned: Color and typography do a lot of the heavy lifting in premium design. Also, gift shopping is an emotional experience — the UI has to match that.
+        </p>
+        <div class="skill-tags" style="margin-top:1rem;">
+          <span class="tag purple">Figma</span>
+          <span class="tag purple">High-Fidelity UI</span>
+          <span class="tag purple">Design Systems</span>
+        </div>
+      </div>
+      <div class="proj-badge android">UI/UX</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-label reveal">Where I've worked</div>
+  <h2 class="reveal">Internships &amp; <span>Experience</span></h2>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-meta">
+        <div class="timeline-role">UI/UX + Full Stack Intern</div>
+        <div class="timeline-company">NoviTech R&D Pvt Ltd</div>
+      </div>
+      <div class="timeline-period">Recent · Dual Role</div>
+      <ul>
+        <li>Designed wireframes and user flows in Figma for real web and mobile apps — not just practice projects.</li>
+        <li>Applied user-centered design principles to make interfaces actually intuitive, not just pretty.</li>
+        <li>Also jumped into the full-stack side — worked on frontend UI components and backend integration, helped with testing and debugging.</li>
+        <li>This was the internship where I realized I can hold my own across both design and development.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-meta">
+        <div class="timeline-role">App Development Intern</div>
+        <div class="timeline-company">EQuadriga Software Company, Trichy</div>
+      </div>
+      <div class="timeline-period">Android Development · Kotlin</div>
+      <ul>
+        <li>This is where I actually got into Android — learned Kotlin from scratch and built a working Hostel Registration App with real login and registration functionality.</li>
+        <li>Designed the UI screens and implemented end-to-end features in Android Studio.</li>
+        <li>Learned how Android projects are structured and how to handle user flows in a mobile context.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-meta">
+        <div class="timeline-role">Data Analytics Intern</div>
+        <div class="timeline-company">Asweg Automation, Coimbatore</div>
+      </div>
+      <div class="timeline-period">Data Analytics · Elasticsearch</div>
+      <ul>
+        <li>Worked with real, messy company datasets — did data cleaning, preprocessing, and exploratory analysis.</li>
+        <li>Handled data stored in an Apache-based system and used Elasticsearch for high-speed filtering and search.</li>
+        <li>This was my first professional experience with data at scale, and it's very different from classroom datasets.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ACHIEVEMENTS ── -->
+<section id="achievements">
+  <div class="section-label reveal">Highlights</div>
+  <h2 class="reveal"><span>Achievements</span> & Leadership</h2>
+  <div class="ach-grid">
+    <div class="ach-card reveal">
+      <div class="ach-icon">🥇</div>
+      <div class="ach-text">
+        <strong>1st Prize – Project Presentation</strong>
+        K. Ramakrishna College, Trichy. Competing and winning always feels good, but this one was special.
+      </div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">🚀</div>
+      <div class="ach-text">
+        <strong>National Project Pitching – BBIC, Bangalore</strong>
+        Got to pitch on a national stage. A whole different level of pressure — and I loved it.
+      </div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">💡</div>
+      <div class="ach-text">
+        <strong>Hackathon Participant</strong>
+        New Prince Shri Bhavani College, Chennai. Fast-paced problem solving under time pressure — great experience.
+      </div>
+    </div>
+    <div class="ach-card reveal">
+      <div class="ach-icon">🎓</div>
+      <div class="ach-text">
+        <strong>Organized 2-Day Innovation Workshop</strong>
+        Led the planning and execution of an IIC workshop at CARE College for 80+ students. Learned a lot about organizing and coordinating under pressure.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ── -->
+<section id="certs">
+  <div class="section-label reveal">Credentials</div>
+  <h2 class="reveal">Certifications</h2>
+  <div class="cert-list">
+    <div class="cert-item reveal">
+      <div>
+        <div class="cert-name">Google Analytics Certification</div>
+        <div class="cert-by">Google Skillshop · 2025</div>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div>
+        <div class="cert-name">AWS Solutions Architecture Job Simulation</div>
+        <div class="cert-by">Forage · 2025</div>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div>
+        <div class="cert-name">Microsoft Excel Essentials</div>
+        <div class="cert-by">Alison · 2024</div>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div>
+        <div class="cert-name">UI/UX for Beginners</div>
+        <div class="cert-by">Great Learning Academy · 2024</div>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div>
+        <div class="cert-name">Python Programming</div>
+        <div class="cert-by">GUVI (HCL Company)</div>
+      </div>
+    </div>
+    <div class="cert-item reveal">
+      <div>
+        <div class="cert-name">Fundamentals of Generative AI</div>
+        <div class="cert-by">SAWIT.AI · GUVI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-label reveal">Say hello</div>
+  <h2 class="reveal">Let's <span>Connect</span></h2>
+  <p class="contact-sub reveal">
+    I'm actively looking for Android Developer opportunities. If you think I'd be a good fit, or just want to chat about tech, design, or anything really — reach out!
+  </p>
+  <div class="contact-links reveal">
+    <a href="mailto:jenitajeni2005@gmail.com" class="contact-link">
+      ✉️ jenitajeni2005@gmail.com
+    </a>
+    <a href="tel:+916381800163" class="contact-link">
+      📞 +91 63818 00163
+    </a>
+    <a href="https://linkedin.com" target="_blank" class="contact-link">
+      💼 LinkedIn
+    </a>
+    <a href="https://github.com" target="_blank" class="contact-link">
+      🐙 GitHub
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div>Designed & built by <span>Jenita Catherine</span></div>
+  <div>Trichy, India · 2025</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
